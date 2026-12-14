@@ -1,0 +1,46 @@
+name: Deploy ContextBoard to Vercel
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/deploy-production.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: contextboard-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_bk7gnvUMYc0PwjPoBUXzHBJY
+      VERCEL_PROJECT_ID: prj_kbejdNw5ErTnRvBEJFloky01SMKv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy production if a Vercel token is configured
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "Build passed. Add the VERCEL_TOKEN repository secret or connect the GitHub repository in Vercel to enable automatic production deployments." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx --yes vercel@59.11.2 deploy --prod --yes --token "$VERCEL_TOKEN"

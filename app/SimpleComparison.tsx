@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import data from '../lib/data/arena.json'
 import Guide from './Guide'
+import DecisionTools from './DecisionTools'
+import ScoreExplorer from './ScoreExplorer'
 import './dashboard.css'
 import './simple-comparison.css'
 
@@ -25,6 +27,8 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', {
 const score = (value: number) => Math.round(value).toLocaleString('en-US')
 const providerName = (id: string) => providers[id] ?? id
 const publishedFeed = 'https://raw.githubusercontent.com/dj216185/ContextBoard/main/lib/data/arena.json'
+const savedKey = 'contextboard.shortlist.v1'
+type SavedModel = { model: string; provider: string; task: string }
 
 function validatedFeed(value: unknown): typeof data | null {
   if (!value || typeof value !== 'object' || !('boards' in value) || !Array.isArray(value.boards)) return null
@@ -52,6 +56,7 @@ export default function SimpleComparison() {
   const [pair, setPair] = useState<[string, string]>(['openai', 'anthropic'])
   const [copied, setCopied] = useState(false)
   const [today, setToday] = useState('')
+  const [saved, setSaved] = useState<SavedModel[]>([])
 
   useEffect(() => {
     const sync = () => {
@@ -65,6 +70,12 @@ export default function SimpleComparison() {
     }
     sync()
     setToday(new Date().toISOString().slice(0, 10))
+    try {
+      const entries: unknown = JSON.parse(localStorage.getItem(savedKey) ?? '[]')
+      if (Array.isArray(entries)) setSaved(entries.filter((entry): entry is SavedModel =>
+        entry && typeof entry.model === 'string' && typeof entry.provider === 'string' &&
+        topics.some(item => item.id === entry.task)).slice(0, 20))
+    } catch { /* The shortlist still works for this session. */ }
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
   }, [])
@@ -106,6 +117,25 @@ export default function SimpleComparison() {
     url.searchParams.set('pair', next.join(','))
     history.pushState(null, '', url)
     setPair(next)
+    setCopied(false)
+  }
+
+  function selectTask(id: string) {
+    const url = new URL(location.href)
+    url.searchParams.set('use', id)
+    history.pushState(null, '', url)
+    setTask(id)
+    setCopied(false)
+  }
+
+  function toggleSaved(entry: SavedModel) {
+    const matches = (item: SavedModel) => item.model === entry.model && item.task === entry.task
+    const next = saved.some(matches)
+      ? saved.filter(item => !matches(item))
+      : [entry, ...saved].slice(0, 20)
+    setSaved(next)
+    try { localStorage.setItem(savedKey, JSON.stringify(next)) }
+    catch { /* Storage is optional. */ }
   }
 
   return <main className="benchmark-home simple-compare">
@@ -124,15 +154,16 @@ export default function SimpleComparison() {
       <div className="simple-intro">
         <h1>Which AI should I try?</h1>
         <p>Pick a task to see which models performed best in a public comparison.</p>
+        <div className="simple-jumps" aria-label="Comparison tools">
+          <a href="#score-ranges">Score ranges</a>
+          <a href="#compare-providers">Compare providers</a>
+          <a href="#try-it">Try it yourself</a>
+          {saved.length > 0 && <a href="#shortlist-title">Shortlist ({saved.length})</a>}
+        </div>
       </div>
 
       <div className="simple-tabs" role="group" aria-label="What do you want to do?">
-        {topics.map(item => <button key={item.id} type="button" aria-pressed={item.id === task} onClick={() => {
-          const url = new URL(location.href)
-          url.searchParams.set('use', item.id)
-          history.pushState(null, '', url)
-          setTask(item.id)
-        }}>{item.label}</button>)}
+        {topics.map(item => <button key={item.id} type="button" aria-pressed={item.id === task} onClick={() => selectTask(item.id)}>{item.label}</button>)}
       </div>
       {daysOld > 30 && <p className="simple-date-warning" role="status">This leaderboard was published {published}. Newer models may be missing. <a href={board.source}>Check the original data</a>.</p>}
 
@@ -149,7 +180,14 @@ export default function SimpleComparison() {
             {board.rows.map(row => (
               <li key={row.model}>
                 <span><strong>{row.model}</strong><small>{providerName(row.provider)}</small></span>
-                <span className="simple-points"><strong>{score(row.score)}</strong><small>Arena points</small></span>
+                <span className="simple-result-actions">
+                  <span className="simple-points"><strong>{score(row.score)}</strong><small>Arena points</small></span>
+                  <button type="button" className="simple-save" aria-label={'Save ' + row.model}
+                    aria-pressed={saved.some(item => item.model === row.model && item.task === task)}
+                    onClick={() => toggleSaved({ model: row.model, provider: row.provider, task })}>
+                    {saved.some(item => item.model === row.model && item.task === task) ? 'Saved' : 'Save'}
+                  </button>
+                </span>
               </li>
             ))}
           </ol>
@@ -163,15 +201,19 @@ export default function SimpleComparison() {
           <p>Model names include the setting tested by Arena. Check which version and mode you have in your app.</p>
           <p>These scores reflect the tested models and Arena’s setup. ChatGPT, Claude and other apps may use different models, tools and settings.</p>
           <p className="simple-date">Results published <time dateTime={board.date}>{published}</time>.</p>
-          <details>
-            <summary>Score ranges and sample sizes</summary>
-            <ul>{board.rows.map(row => <li key={row.model}><strong>{row.model}</strong><br />{score(row.low)}–{score(row.high)} points{row.observations ? ' · ' + score(row.observations) + (task === 'coding' || task === 'conversations' ? ' sessions' : ' votes') : ''}</li>)}</ul>
-            <p>Overlapping ranges are a reason for caution. This view does not calculate a head-to-head confidence interval.</p>
-          </details>
           <div className="simple-links"><a href={topic.method}>Arena methodology ↗</a><a href={board.source}>Original data ↗</a></div>
         </aside>
       </div>
-      <section className="glass-surface simple-panel pair-panel" aria-labelledby="pair-title">
+      <ScoreExplorer key={task} rows={board.rows} providerName={providerName} />
+      {saved.length > 0 && <section className="glass-surface simple-panel simple-shortlist" aria-labelledby="shortlist-title">
+        <h2 id="shortlist-title">Your shortlist</h2>
+        <p>Saved in this browser. Open a task to revisit its evidence.</p>
+        <ul>{saved.map(item => <li key={item.task + ':' + item.model}>
+          <button type="button" onClick={() => selectTask(item.task)}>{item.model}<small>{topics.find(topic => topic.id === item.task)?.label}</small></button>
+          <button type="button" aria-label={'Remove ' + item.model + ' from shortlist'} onClick={() => toggleSaved(item)}>Remove</button>
+        </li>)}</ul>
+      </section>}
+      <section className="glass-surface simple-panel pair-panel" id="compare-providers" aria-labelledby="pair-title">
         <div className="pair-heading">
           <div><h2 id="pair-title">Compare two providers</h2><p>See the leading tested model from each provider on every task in this snapshot.</p></div>
           <div className="pair-controls">
@@ -209,6 +251,7 @@ export default function SimpleComparison() {
           catch { setCopied(false) }
         }}>{copied ? 'Link copied' : 'Copy comparison link'}</button>
       </section>
+      <DecisionTools task={task} taskLabel={topic.label} pair={pair} boards={snapshot.boards} />
       <p className="simple-credit">Scores from the <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">Arena Leaderboard Dataset</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ContextBoard selects one row per provider and rounds the displayed values.</p>
     </div>
   </main>

@@ -1,6 +1,8 @@
 .simple-content { padding: 3.2rem 0 3.6rem; }
 .simple-intro h1 { font: 800 3.1rem/1.15 Manrope, sans-serif; letter-spacing: -.035em; margin: 0; }
 .simple-intro p { margin: .7rem 0 0; color: #465e78; font-size: 1.03rem; }
+.simple-jumps { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .7rem; font-size: .9rem; font-weight: 650; color: #294e74; }
+.simple-jumps a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: .2em; }
 .simple-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0 1rem; }
 .simple-tabs button { padding: .62rem .9rem; min-height: 44px; border: 1px solid #c9dbea; border-radius: 9px; background: #ffffff9c; cursor: pointer; font-weight: 650; }
 .simple-tabs button:hover { background: #e4f0fc; }
@@ -51,6 +53,16 @@
 .simple-date-warning { color: #704719; background: #fff4dd; padding: .7rem 1rem; border-radius: 9px; font-size: .88rem; }
 .simple-date-warning a { text-decoration: underline; }
 .simple-share { margin-top: .85rem; border: 1px solid #a6bfd5; background: white; color: #234a71; border-radius: 8px; padding: .6rem .85rem; min-height: 44px; cursor: pointer; font-weight: 700; }
+.simple-result-actions { display: flex; align-items: center; gap: .7rem; }
+.simple-save, .simple-shortlist button { min-height: 44px; border: 1px solid #c9dbea; border-radius: 8px; padding: .4rem .65rem; background: #fff; color: #234a71; cursor: pointer; font-size: .85rem; }
+.simple-save[aria-pressed=true] { background: #dcebf8; border-color: #9abbd5; }
+.simple-shortlist { margin-top: 1rem; }
+.simple-shortlist h2 { font: 800 1.2rem Manrope, sans-serif; margin: 0; }
+.simple-shortlist p { color: #435a74; }
+.simple-shortlist ul { display: grid; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.simple-shortlist li { display: flex; justify-content: space-between; gap: .5rem; }
+.simple-shortlist button:first-child { text-align: left; flex: 1; }
+.simple-shortlist small { display: block; color: #435a74; margin-top: .15rem; }
 @media (max-width: 620px) {
   .pair-columns { display: none; }
   .pair-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

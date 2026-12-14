@@ -14,6 +14,8 @@ Run `node scripts/discover-models.mjs <output-path>` to collect candidate model 
 
 ## Run locally
 
+For GitHub-hosted code deployments, connect the repository in Vercel or add a team-scoped `VERCEL_TOKEN` to the GitHub Actions repository secrets. The production workflow builds the site on main pushes and deploys through the token when configured. Use one deployment path to avoid duplicate builds.
+
 The homepage compares leading providers across five use cases using the CC BY 4.0 [Arena dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset). The detailed catalog lives at `/dashboard/`. Run `node scripts/refresh-arena.mjs` to refresh the checked-in Arena snapshot. GitHub Actions runs the same import daily, builds changed snapshots before pushing, and leaves the existing snapshot intact if validation fails. The public homepage fetches the validated snapshot from the repository and falls back to the bundled copy. Data can update independently of a Vercel deployment. Connecting the repository in Vercel enables automatic code deployments.
 
 Use Node.js 22.17 or later. Run `npm ci` and `npm run dev`, then open the local address printed by Next.js.
