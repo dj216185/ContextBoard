@@ -1,0 +1,33 @@
+.simple-content { padding: 3.2rem 0 3.6rem; }
+.simple-intro h1 { font: 800 3.1rem/1.15 Manrope, sans-serif; letter-spacing: -.035em; margin: 0; }
+.simple-intro p { margin: .7rem 0 0; color: #465e78; font-size: 1.03rem; }
+.simple-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0 1rem; }
+.simple-tabs button { padding: .62rem .9rem; min-height: 44px; border: 1px solid #c9dbea; border-radius: 9px; background: #ffffff9c; cursor: pointer; font-weight: 650; }
+.simple-tabs button:hover { background: #e4f0fc; }
+.simple-tabs button[aria-pressed=true] { background: #214a71; color: #fff; border-color: #214a71; }
+.simple-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.simple-panel { padding: 1.2rem; }
+.simple-summary { background: #e3effa; padding: 1rem; border-radius: 10px; }
+.simple-verdict { color: #234a71; font-weight: 700; font-size: .8rem; }
+.simple-summary h2 { margin: .38rem 0; font: 800 1.55rem/1.25 Manrope, sans-serif; }
+.simple-summary p, .simple-method p { color: #435a74; line-height: 1.55; margin: .38rem 0 0; }
+.simple-results { margin: .8rem 0; padding: 0; list-style: none; }
+.simple-results li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem .15rem; border-bottom: 1px solid #dbe7f2; }
+.simple-results small { display: block; margin-top: .22rem; color: #455d77; }
+.simple-points { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.simple-method h2 { margin: 0 0 .5rem; font: 800 1.12rem/1.4 Manrope, sans-serif; }
+.simple-method p + p { margin-top: .7rem; }
+.simple-method details { margin-top: .9rem; border-top: 1px solid #dbe7f2; padding-top: .85rem; }
+.simple-method summary { cursor: pointer; font-weight: 700; }
+.simple-method ul { padding-left: 1.2rem; }
+.simple-method li { margin: .5rem 0; }
+.simple-method .simple-date { font-size: .86rem; }
+.simple-links { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1rem; }
+.simple-links a, .simple-credit a { color: #224e77; text-decoration: underline; text-underline-offset: 3px; }
+.simple-footnote, .simple-credit { color: #465e78; font-size: .83rem; line-height: 1.5; }
+.simple-credit { margin-top: .9rem; }
+@media (max-width: 760px) {
+  .simple-content { padding-top: 1.75rem; }
+  .simple-intro h1 { font-size: 2.1rem; }
+  .simple-grid { grid-template-columns: 1fr; }
+}

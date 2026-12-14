@@ -1,0 +1,68 @@
+.benchmark-home {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 88% 4%, #c8dff7 0%, transparent 39%), linear-gradient(#eff6fc, #f9fbfd);
+  color: #172d47;
+}
+.benchmark-home .site-header { height: 72px; }
+.benchmark-content { padding: 2.6rem 0 4rem; }
+.benchmark-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.6rem; }
+.benchmark-intro h1 { margin: 0; font: 800 2.6rem/1.15 Manrope, sans-serif; letter-spacing: -.035em; }
+.benchmark-intro p, .benchmark-heading p { margin: .55rem 0 0; color: #465e78; line-height: 1.5; }
+.snapshot-stamp { text-align: right; white-space: nowrap; font-size: .85rem; }
+.snapshot-stamp span, .snapshot-stamp time { display: block; }
+.snapshot-stamp time { font-weight: 700; color: #264563; }
+.benchmark-layout { display: grid; grid-template-columns: minmax(0, 2.75fr) minmax(265px, 1fr); gap: 1rem; align-items: start; }
+.glass-surface { background: #ffffffbc; border: 1px solid #fff; border-radius: 16px; box-shadow: 0 10px 30px #244b7412, inset 0 1px 0 #fff; backdrop-filter: blur(15px); }
+.benchmark-board { overflow: hidden; }
+.benchmark-tabs { display: flex; flex-wrap: wrap; gap: .3rem; padding: .7rem 1rem; border-bottom: 1px solid #dbe7f2; }
+.benchmark-tabs button, .benchmark-table th button { border: 0; background: transparent; cursor: pointer; color: #234764; font-weight: 650; }
+.benchmark-tabs button { padding: .58rem .85rem; border-radius: 8px; min-height: 44px; }
+.benchmark-tabs button[aria-pressed=true] { background: #d9eafa; color: #133b65; }
+.benchmark-tabs button:hover { background: #e7f1fb; }
+.benchmark-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding: 1.1rem 1.2rem .75rem; }
+.benchmark-heading h2, .benchmark-feed h2 { margin: 0; font: 800 1.08rem/1.4 Manrope, sans-serif; }
+.benchmark-heading p { font-size: .88rem; }
+.benchmark-controls { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; color: #364f69; font-size: .85rem; }
+.benchmark-controls label { display: inline-flex; gap: .3rem; align-items: center; min-height: 36px; }
+.benchmark-controls input { accent-color: #1d639a; }
+.coverage-status { margin: 0; padding: 0 1.2rem 1rem; font-size: .84rem; color: #465e78; }
+.benchmark-scroll { overflow-x: auto; }
+.benchmark-table { width: 100%; min-width: 465px; border-collapse: collapse; text-align: left; font-size: .87rem; }
+.benchmark-table :is(th, td) { padding: .74rem 1rem; border-top: 1px solid #dce7f2; vertical-align: middle; }
+.benchmark-table thead { background: #e8f2fba0; color: #324f6b; }
+.benchmark-table th button { padding: 0; }
+.benchmark-table small, .benchmark-feed small, .benchmark-list small { display: block; margin-top: .22rem; color: #465e78; font-weight: 400; line-height: 1.4; }
+.benchmark-table a:hover, .benchmark-feed a:hover, .benchmark-background a:hover, .benchmark-list a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.benchmark-table td strong { font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.score-track { display: block; width: 5rem; height: 5px; margin-top: .35rem; background: #e1edf7; border-radius: 4px; overflow: hidden; }
+.score-track span { display: block; height: 100%; background: #427fae; }
+.missing-score { color: #465e78; }
+.benchmark-sidebar { display: grid; gap: .8rem; }
+.benchmark-feed { padding: 1rem 1.05rem; }
+.benchmark-feed ul, .benchmark-list { padding: 0; list-style: none; margin-bottom: .7rem; }
+.benchmark-feed li, .benchmark-list li { display: flex; justify-content: space-between; align-items: baseline; gap: .55rem; border-top: 1px solid #dce7f2; padding: .7rem 0; font-size: .85rem; }
+.benchmark-feed li a, .benchmark-list li a { font-weight: 700; }
+.benchmark-feed time { font-size: .75rem; white-space: nowrap; color: #465e78; font-variant-numeric: tabular-nums; }
+.benchmark-list li { padding-inline: 1.2rem; }
+.benchmark-background { border-top: 1px solid #dce7f2; padding: .85rem 1.2rem; font-size: .88rem; }
+.benchmark-background summary { cursor: pointer; font-weight: 650; }
+.benchmark-background p { margin: .35rem 0 .8rem; color: #465e78; }
+.guide-link { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: .7rem 1rem; background: #224b71; color: white; font-weight: 700; border-radius: 9px; font-size: .9rem; }
+.benchmark-home :focus-visible { outline: 2px solid #126da5; outline-offset: 2px; }
+@media (max-width: 930px) { .benchmark-layout { grid-template-columns: minmax(0, 1fr); } .benchmark-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .benchmark-intro { flex-direction: column; align-items: flex-start; }
+  .snapshot-stamp { text-align: left; }
+  .snapshot-stamp span, .snapshot-stamp time { display: inline; margin-right: .35rem; }
+  .benchmark-home .site-header { height: auto; padding-block: .8rem; }
+  .benchmark-content { padding-top: 1.4rem; }
+  .benchmark-intro h1 { font-size: 2rem; }
+  .benchmark-sidebar { grid-template-columns: 1fr; }
+  .benchmark-tabs { padding-inline: .45rem; }
+  .benchmark-tabs button { padding-inline: .58rem; font-size: .85rem; }
+  .benchmark-table { min-width: 0; table-layout: fixed; }
+  .benchmark-table :is(th, td) { padding-inline: .55rem; overflow-wrap: anywhere; }
+  .benchmark-table th:nth-child(1) { width: 39%; }
+  .benchmark-table th:nth-child(2) { width: 23%; }
+  .score-track { width: min(100%, 5rem); }
+}
