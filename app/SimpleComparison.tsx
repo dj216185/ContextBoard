@@ -23,10 +23,31 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date))
 const score = (value: number) => Math.round(value).toLocaleString('en-US')
+const publishedFeed = 'https://raw.githubusercontent.com/dj216185/ContextBoard/main/lib/data/arena.json'
+
+function validatedFeed(value: unknown): typeof data | null {
+  if (!value || typeof value !== 'object' || !('boards' in value) || !Array.isArray(value.boards)) return null
+  const boards = value.boards as typeof data.boards
+  if (boards.length !== data.boards.length) return null
+  for (const previous of data.boards) {
+    const board = boards.find(item => item?.id === previous.id)
+    if (!board || typeof board.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(board.date) ||
+        board.date < previous.date || !board.date.startsWith('20') ||
+        board.source !== previous.source || !Array.isArray(board.rows) ||
+        board.rows.length < 2 || board.rows.length > 5) return null
+    if (board.rows[0]?.rank !== 1 || board.rows.some(row =>
+      !row || typeof row.model !== 'string' || !row.model.trim() || typeof row.provider !== 'string' ||
+      row.date !== board.date || ![row.score, row.low, row.high].every(Number.isFinite) ||
+      row.low > row.score || row.score > row.high
+    )) return null
+  }
+  return { boards }
+}
 
 export default function SimpleComparison() {
   const [task, setTask] = useState(topics[0].id)
   const [legacy, setLegacy] = useState(false)
+  const [snapshot, setSnapshot] = useState(data)
 
   useEffect(() => {
     const sync = () => {
@@ -40,10 +61,28 @@ export default function SimpleComparison() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
 
+  useEffect(() => {
+    if (legacy) return
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 5000)
+    fetch(publishedFeed, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(value => {
+        const next = validatedFeed(value)
+        if (next) setSnapshot(next)
+      })
+      .catch(() => { /* The bundled snapshot remains available offline. */ })
+      .finally(() => window.clearTimeout(timeout))
+    return () => {
+      controller.abort()
+      window.clearTimeout(timeout)
+    }
+  }, [legacy])
+
   if (legacy) return <Guide />
 
   const topic = topics.find(item => item.id === task)!
-  const board = data.boards.find(item => item.id === task)!
+  const board = snapshot.boards.find(item => item.id === task)!
   const [leader] = board.rows
   const close = board.rows.slice(1).filter(row => row.high >= leader.low)
   const overlaps = close.length > 0

@@ -31,3 +31,4 @@
   .simple-intro h1 { font-size: 2.1rem; }
   .simple-grid { grid-template-columns: 1fr; }
 }
+.simple-compare .site-header nav a.nav-compare { display: inline-flex; align-items: center; }
