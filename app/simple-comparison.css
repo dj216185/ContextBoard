@@ -48,6 +48,9 @@
 .pair-row .pair-provider { display: none; }
 .pair-help { margin-top: .75rem; font-size: .87rem; }
 .pair-help summary { cursor: pointer; font-weight: 700; }
+.simple-date-warning { color: #704719; background: #fff4dd; padding: .7rem 1rem; border-radius: 9px; font-size: .88rem; }
+.simple-date-warning a { text-decoration: underline; }
+.simple-share { margin-top: .85rem; border: 1px solid #a6bfd5; background: white; color: #234a71; border-radius: 8px; padding: .6rem .85rem; min-height: 44px; cursor: pointer; font-weight: 700; }
 @media (max-width: 620px) {
   .pair-columns { display: none; }
   .pair-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -7,9 +7,9 @@ import './dashboard.css'
 import './simple-comparison.css'
 
 const topics = [
-  { id: 'websites', label: 'Build a website', description: 'People compare generated websites side by side and vote for the one they prefer.', limitation: 'Useful for choosing a model for frontend prototypes. It does not measure production code quality.', method: 'https://arena.ai/leaderboard/webdev' },
+  { id: 'websites', label: 'Build a website', description: 'People compare generated websites side by side and vote for the one they prefer.', limitation: 'Useful for choosing a model for frontend prototypes. It does not measure production code quality.', method: 'https://arena.ai/leaderboard/code/webdev' },
   { id: 'coding', label: 'Work on code', description: 'Arena measures outcomes and feedback from real coding sessions in its agent environment.', limitation: 'Results depend on Arena’s tools and setup. Your coding agent may behave differently.', method: 'https://arena.ai/blog/introducing-the-agent-arena-index' },
-  { id: 'documents', label: 'Read documents', description: 'People compare answers to questions about uploaded documents, with writing style accounted for in the ratings.', limitation: 'Useful for document questions. Compare supported file types and verify important details before choosing.', method: 'https://arena.ai/leaderboard/document' },
+  { id: 'documents', label: 'Read documents', description: 'People compare answers to questions about uploaded documents, with writing style accounted for in the ratings.', limitation: 'Useful for document questions. Compare supported file types and verify important details before choosing.', method: 'https://arena.ai/leaderboard/chat/document?scoring=style-control' },
   { id: 'search', label: 'Research the web', description: 'People compare answers from search-enabled systems and vote for the one they prefer.', limitation: 'Preference does not establish that every claim or citation is correct.', method: 'https://arena.ai/leaderboard/search' },
   { id: 'conversations', label: 'Have a conversation', description: 'Arena measures how agents handled real conversational tasks, including feedback and corrections.', limitation: 'These sessions used Arena’s agent setup. App features and long-term memory need separate evidence.', method: 'https://arena.ai/blog/introducing-the-agent-arena-index' },
 ]
@@ -50,6 +50,8 @@ export default function SimpleComparison() {
   const [legacy, setLegacy] = useState(false)
   const [snapshot, setSnapshot] = useState(data)
   const [pair, setPair] = useState<[string, string]>(['openai', 'anthropic'])
+  const [copied, setCopied] = useState(false)
+  const [today, setToday] = useState('')
 
   useEffect(() => {
     const sync = () => {
@@ -62,6 +64,7 @@ export default function SimpleComparison() {
         ? [picks[0], picks[1]] : ['openai', 'anthropic'])
     }
     sync()
+    setToday(new Date().toISOString().slice(0, 10))
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
   }, [])
@@ -92,6 +95,7 @@ export default function SimpleComparison() {
   const close = board.rows.slice(1).filter(row => row.high >= leader.low)
   const overlaps = close.length > 0
   const published = formatDate(board.date)
+  const daysOld = today ? Math.floor((Date.parse(today) - Date.parse(board.date)) / 86400000) : 0
   const options = [...new Set([...pair, ...snapshot.boards.flatMap(item => item.rows.map(row => row.provider))])]
     .sort((a, b) => providerName(a).localeCompare(providerName(b)))
 
@@ -130,6 +134,7 @@ export default function SimpleComparison() {
           setTask(item.id)
         }}>{item.label}</button>)}
       </div>
+      {daysOld > 30 && <p className="simple-date-warning" role="status">This leaderboard was published {published}. Newer models may be missing. <a href={board.source}>Check the original data</a>.</p>}
 
       <div className="simple-grid">
         <section className="glass-surface simple-panel" aria-labelledby="simple-result">
@@ -156,6 +161,7 @@ export default function SimpleComparison() {
           <p>{topic.description}</p>
           <p>{topic.limitation}</p>
           <p>Model names include the setting tested by Arena. Check which version and mode you have in your app.</p>
+          <p>These scores reflect the tested models and Arena’s setup. ChatGPT, Claude and other apps may use different models, tools and settings.</p>
           <p className="simple-date">Results published <time dateTime={board.date}>{published}</time>.</p>
           <details>
             <summary>Score ranges and sample sizes</summary>
@@ -184,8 +190,8 @@ export default function SimpleComparison() {
             const [left, right] = pair.map(id => test.rows.find(row => row.provider === id))
             let takeaway = 'Coverage gap'
             if (left && right) {
-              takeaway = left.low > right.high ? providerName(left.provider) + ' scored higher'
-                : right.low > left.high ? providerName(right.provider) + ' scored higher' : 'Close results'
+              takeaway = left.low > right.high ? providerName(left.provider) + ' has a higher rating'
+                : right.low > left.high ? providerName(right.provider) + ' has a higher rating' : 'Overlapping ranges'
             }
             return <article className="pair-row" aria-label={item.label} key={item.id}>
               <div><h3>{item.label}</h3><a href={test.source} className="pair-source">{formatDate(test.date)} ↗</a></div>
@@ -197,7 +203,11 @@ export default function SimpleComparison() {
             </article>
           })}
         </div>
-        <details className="pair-help"><summary>How to read these comparisons</summary><p>The exact model and setting can change by task. A coverage gap means the leading rows collected for this view don’t include that provider. Compare points within each task.</p></details>
+        <details className="pair-help"><summary>How to read these comparisons</summary><p>The exact model and setting can change by task. A coverage gap means the leading rows collected for this view don’t include that provider. Compare points within each task. Ranges are individual model intervals, not a head-to-head significance test.</p></details>
+        <button type="button" className="simple-share" onClick={async () => {
+          try { await navigator.clipboard.writeText(location.href); setCopied(true) }
+          catch { setCopied(false) }
+        }}>{copied ? 'Link copied' : 'Copy comparison link'}</button>
       </section>
       <p className="simple-credit">Scores from the <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">Arena Leaderboard Dataset</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ContextBoard selects one row per provider and rounds the displayed values.</p>
     </div>
