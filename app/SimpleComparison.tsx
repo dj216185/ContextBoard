@@ -23,6 +23,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date))
 const score = (value: number) => Math.round(value).toLocaleString('en-US')
+const providerName = (id: string) => providers[id] ?? id
 const publishedFeed = 'https://raw.githubusercontent.com/dj216185/ContextBoard/main/lib/data/arena.json'
 
 function validatedFeed(value: unknown): typeof data | null {
@@ -48,6 +49,7 @@ export default function SimpleComparison() {
   const [task, setTask] = useState(topics[0].id)
   const [legacy, setLegacy] = useState(false)
   const [snapshot, setSnapshot] = useState(data)
+  const [pair, setPair] = useState<[string, string]>(['openai', 'anthropic'])
 
   useEffect(() => {
     const sync = () => {
@@ -55,6 +57,9 @@ export default function SimpleComparison() {
       setLegacy(params.has('journey') || params.has('material') || params.has('task'))
       const topic = topics.find(item => item.id === params.get('use'))
       setTask(topic?.id ?? topics[0].id)
+      const picks = params.get('pair')?.split(',')
+      setPair(picks?.length === 2 && picks[0] !== picks[1] && picks.every(id => /^[a-z0-9_-]{1,40}$/.test(id))
+        ? [picks[0], picks[1]] : ['openai', 'anthropic'])
     }
     sync()
     window.addEventListener('popstate', sync)
@@ -87,6 +92,17 @@ export default function SimpleComparison() {
   const close = board.rows.slice(1).filter(row => row.high >= leader.low)
   const overlaps = close.length > 0
   const published = formatDate(board.date)
+  const options = [...new Set([...pair, ...snapshot.boards.flatMap(item => item.rows.map(row => row.provider))])]
+    .sort((a, b) => providerName(a).localeCompare(providerName(b)))
+
+  function selectProvider(position: 0 | 1, provider: string) {
+    const next: [string, string] = [...pair]
+    next[position] = provider
+    const url = new URL(location.href)
+    url.searchParams.set('pair', next.join(','))
+    history.pushState(null, '', url)
+    setPair(next)
+  }
 
   return <main className="benchmark-home simple-compare">
     <header className="site-header shell">
@@ -127,7 +143,7 @@ export default function SimpleComparison() {
           <ol className="simple-results" aria-label="Leading models by provider">
             {board.rows.map(row => (
               <li key={row.model}>
-                <span><strong>{row.model}</strong><small>{providers[row.provider] ?? row.provider}</small></span>
+                <span><strong>{row.model}</strong><small>{providerName(row.provider)}</small></span>
                 <span className="simple-points"><strong>{score(row.score)}</strong><small>Arena points</small></span>
               </li>
             ))}
@@ -149,6 +165,40 @@ export default function SimpleComparison() {
           <div className="simple-links"><a href={topic.method}>Arena methodology ↗</a><a href={board.source}>Original data ↗</a></div>
         </aside>
       </div>
+      <section className="glass-surface simple-panel pair-panel" aria-labelledby="pair-title">
+        <div className="pair-heading">
+          <div><h2 id="pair-title">Compare two providers</h2><p>See the leading tested model from each provider on every task in this snapshot.</p></div>
+          <div className="pair-controls">
+            {([0, 1] as const).map(position => <label key={position}>
+              <span>Provider {position + 1}</span>
+              <select value={pair[position]} onChange={event => selectProvider(position, event.target.value)}>
+                {options.map(id => <option key={id} value={id} disabled={id === pair[1 - position]}>{providerName(id)}</option>)}
+              </select>
+            </label>)}
+          </div>
+        </div>
+        <div className="pair-grid">
+          <div className="pair-columns" aria-hidden="true"><span>Task</span><span>{providerName(pair[0])}</span><span>{providerName(pair[1])}</span><span>Takeaway</span></div>
+          {topics.map(item => {
+            const test = snapshot.boards.find(candidate => candidate.id === item.id)!
+            const [left, right] = pair.map(id => test.rows.find(row => row.provider === id))
+            let takeaway = 'Coverage gap'
+            if (left && right) {
+              takeaway = left.low > right.high ? providerName(left.provider) + ' scored higher'
+                : right.low > left.high ? providerName(right.provider) + ' scored higher' : 'Close results'
+            }
+            return <article className="pair-row" aria-label={item.label} key={item.id}>
+              <div><h3>{item.label}</h3><a href={test.source} className="pair-source">{formatDate(test.date)} ↗</a></div>
+              {[left, right].map((row, index) => <div key={pair[index]}>
+                <small className="pair-provider">{providerName(pair[index])}</small>
+                {row ? <><strong>{score(row.score)} points</strong><small>{row.model}</small></> : <small>Outside this snapshot’s top providers</small>}
+              </div>)}
+              <p>{takeaway}</p>
+            </article>
+          })}
+        </div>
+        <details className="pair-help"><summary>How to read these comparisons</summary><p>The exact model and setting can change by task. A coverage gap means the leading rows collected for this view don’t include that provider. Compare points within each task.</p></details>
+      </section>
       <p className="simple-credit">Scores from the <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">Arena Leaderboard Dataset</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ContextBoard selects one row per provider and rounds the displayed values.</p>
     </div>
   </main>
