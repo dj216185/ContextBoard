@@ -2,58 +2,58 @@
   "boards": [
     {
       "id": "websites",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/webdev/latest",
       "rows": [
         {
           "model": "GPT-6.3 Astra (Max)",
           "provider": "openai",
           "rank": 1,
-          "date": "2026-12-13",
-          "score": 1951.279963333168,
-          "low": 1929.4702680580979,
-          "high": 1973.0896586082383,
-          "observations": 1576
+          "date": "2026-12-15",
+          "score": 1948.9930092413672,
+          "low": 1928.3270601886975,
+          "high": 1969.658958294037,
+          "observations": 1727
         },
         {
           "model": "Claude Opus 5.5 (Max)",
           "provider": "anthropic",
           "rank": 2,
-          "date": "2026-12-13",
-          "score": 1817.6679250130092,
-          "low": 1807.9794853961046,
-          "high": 1827.3563646299137,
-          "observations": 6292
+          "date": "2026-12-15",
+          "score": 1817.5561685956013,
+          "low": 1807.923151405818,
+          "high": 1827.1891857853843,
+          "observations": 6333
         },
         {
           "model": "Gemini 4 Carbon (High)",
           "provider": "google",
           "rank": 7,
-          "date": "2026-12-13",
-          "score": 1759.154927529791,
-          "low": 1748.879399640787,
-          "high": 1769.4304554187952,
-          "observations": 4719
+          "date": "2026-12-15",
+          "score": 1758.3599595018327,
+          "low": 1748.1923079797218,
+          "high": 1768.5276110239438,
+          "observations": 4819
         },
         {
           "model": "Qwen4-Max (xHigh)",
           "provider": "alibaba",
           "rank": 12,
-          "date": "2026-12-13",
-          "score": 1740.8449593947003,
-          "low": 1728.0888752852136,
-          "high": 1753.601043504187,
-          "observations": 2669
+          "date": "2026-12-15",
+          "score": 1739.1787118319521,
+          "low": 1726.6818983220198,
+          "high": 1751.6755253418846,
+          "observations": 2773
         },
         {
-          "model": "MiniMax-M4",
-          "provider": "minimax",
+          "model": "MAI-Code-2.1",
+          "provider": "microsoft-ai",
           "rank": 13,
-          "date": "2026-12-13",
-          "score": 1732.824110134534,
-          "low": 1720.0037111014342,
-          "high": 1745.644509167634,
-          "observations": 2589
+          "date": "2026-12-15",
+          "score": 1737.4377221752213,
+          "low": 1712.9735406729837,
+          "high": 1761.901903677459,
+          "observations": 688
         }
       ]
     },
@@ -173,115 +173,115 @@
     },
     {
       "id": "conversations",
-      "date": "2026-12-12",
+      "date": "2026-12-15",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "rows": [
         {
           "model": "Claude Fable 5.2 (Max)",
           "provider": "anthropic",
           "rank": 1,
-          "date": "2026-12-12",
-          "score": 1377.2479424065864,
-          "low": 1312.8852805353226,
-          "high": 1441.6106042778501,
-          "observations": 3801
+          "date": "2026-12-15",
+          "score": 1352.9551374196215,
+          "low": 1288.3323062268769,
+          "high": 1417.577968612366,
+          "observations": 3812
         },
         {
-          "model": "Gemini 4 Carbon (High)",
+          "model": "Gemini 4 Neon (xHigh)",
           "provider": "google",
           "rank": 3,
-          "date": "2026-12-12",
-          "score": 1312.06529606608,
-          "low": 1292.5050255770996,
-          "high": 1331.6255665550605,
-          "observations": 16167
+          "date": "2026-12-15",
+          "score": 1330.6510594776194,
+          "low": 1282.9635583231932,
+          "high": 1378.3385606320455,
+          "observations": 3548
         },
         {
           "model": "GPT-6.3 Astra (Max)",
           "provider": "openai",
           "rank": 5,
-          "date": "2026-12-12",
-          "score": 1284.8823025100078,
-          "low": 1214.600718964716,
-          "high": 1355.1638860552996,
-          "observations": 1193
+          "date": "2026-12-15",
+          "score": 1312.3585533038756,
+          "low": 1236.5908566198887,
+          "high": 1388.1262499878626,
+          "observations": 2335
         },
         {
           "model": "Muse Wonder Full (Max)",
           "provider": "meta",
-          "rank": 16,
-          "date": "2026-12-12",
-          "score": 1177.9636381234934,
-          "low": 1153.3041127194638,
-          "high": 1202.623163527523,
-          "observations": 7460
+          "rank": 17,
+          "date": "2026-12-15",
+          "score": 1179.4334100350939,
+          "low": 1154.754688351483,
+          "high": 1204.1121317187046,
+          "observations": 7452
         },
         {
           "model": "Qwen4-Max (xHigh)",
           "provider": "alibaba",
           "rank": 23,
-          "date": "2026-12-12",
-          "score": 1136.0862427678521,
-          "low": 1100.701506654319,
-          "high": 1171.4709788813852,
-          "observations": 4448
+          "date": "2026-12-15",
+          "score": 1138.0502021015727,
+          "low": 1102.6207071008373,
+          "high": 1173.4796971023081,
+          "observations": 4441
         }
       ]
     },
     {
       "id": "coding",
-      "date": "2026-12-12",
+      "date": "2026-12-15",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "rows": [
         {
           "model": "Claude Fable 5.2 (Max)",
           "provider": "anthropic",
           "rank": 1,
-          "date": "2026-12-12",
-          "score": 1461.4318913803663,
-          "low": 1412.0930921359513,
-          "high": 1510.7706906247813,
-          "observations": 4167
+          "date": "2026-12-15",
+          "score": 1471.6242604785243,
+          "low": 1421.2975443907037,
+          "high": 1521.950976566345,
+          "observations": 4173
         },
         {
           "model": "GPT-6.3 Astra (Max)",
           "provider": "openai",
-          "rank": 2,
-          "date": "2026-12-12",
-          "score": 1438.60944214541,
-          "low": 1368.8279948985,
-          "high": 1508.3908893923199,
-          "observations": 1002
+          "rank": 3,
+          "date": "2026-12-15",
+          "score": 1375.520250117651,
+          "low": 1292.0842825591233,
+          "high": 1458.9562176761785,
+          "observations": 2230
         },
         {
           "model": "Gemini 4 Neon (xHigh)",
           "provider": "google",
           "rank": 4,
-          "date": "2026-12-12",
-          "score": 1318.026785153405,
-          "low": 1292.9052791656532,
-          "high": 1343.1482911411567,
-          "observations": 4695
+          "date": "2026-12-15",
+          "score": 1337.6969426595874,
+          "low": 1308.043195404167,
+          "high": 1367.350689915008,
+          "observations": 4756
         },
         {
           "model": "MiniMax-M4",
           "provider": "minimax",
-          "rank": 15,
-          "date": "2026-12-12",
-          "score": 1228.8620202575664,
-          "low": 1183.7368678977325,
-          "high": 1273.9871726174003,
-          "observations": 5432
+          "rank": 20,
+          "date": "2026-12-15",
+          "score": 1209.940225437111,
+          "low": 1166.6714812729788,
+          "high": 1253.208969601243,
+          "observations": 5492
         },
         {
           "model": "Muse Wonder Full (Max)",
           "provider": "meta",
           "rank": 21,
-          "date": "2026-12-12",
-          "score": 1208.7417703318445,
-          "low": 1192.077231653889,
-          "high": 1225.4063090098,
-          "observations": 9426
+          "date": "2026-12-15",
+          "score": 1208.8563905962765,
+          "low": 1192.1631677471912,
+          "high": 1225.5496134453617,
+          "observations": 9399
         }
       ]
     }
